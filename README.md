@@ -107,6 +107,16 @@ message green, kicks, highlights, links and parts; with nine colours some nicks 
 `pn.palette` to change the set. It only echoes and halts the default line: it sends nothing and leaves CTCP alone.
 Your own lines are drawn by mIRC itself and keep the "own" colour. Load it with `/load -rs phosphor-nicks.mrc`.
 
+### Open links in Tor Browser
+
+mIRC has no browser setting: a double-clicked link goes to the Windows default. `mirc/tor-links.mrc`
+takes over double-clicks on link-like words and opens them in the browser named by
+`%torlinks.browser` (`/set %torlinks.browser <path to firefox.exe>`; stored in mIRC's variables, not
+in the script). Because chat text comes from strangers, only `http://`, `https://` and `www.` addresses
+made of ordinary URL characters are opened; quotes, shell metacharacters and other schemes (`ftp:`,
+`file:`, `javascript:`, `magnet:`, ...) are refused. Links opened another way, such as from the URL list
+window, are not covered.
+
 ### Certificate pinning
 
 mIRC 7.86 remembers certificates in `servers.ini` under `[sslcache]` as
